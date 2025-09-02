@@ -1,0 +1,402 @@
+@font-face {
+    font-family: 'Pokemon Solid';
+    src: url('fonts/Pokemon Solid.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'ARCADE N';
+    src: url('fonts/ARCADE_N.TTF') format('truetype');
+}
+
+:root {
+    --pokemon-yellow: #ffde59;
+    --prompt-box-bg: #f1f9c7;
+    --placeholder-color: #737373;
+    --green-correct: #4CAF50;
+    --yellow-partial: #FFC107;
+    --red-incorrect: #F44336;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(8px);
+    transition: filter 0.5s ease-in-out;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #fff;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 30px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-title {
+    font-family: 'Pokemon Solid', sans-serif;
+    color: var(--pokemon-yellow);
+    font-size: 3rem;
+    text-shadow: 
+        -2px -2px 0 #3b4cca,
+        2px -2px 0 #3b4cca,
+        -2px 2px 0 #3b4cca,
+        2px 2px 0 #3b4cca;
+    margin-bottom: -10px;
+}
+
+.modal-subtitle {
+    font-family: 'ARCADE N', monospace;
+    color: var(--pokemon-yellow);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 1px #000;
+}
+
+.rules-list {
+    text-align: left;
+    color: #000;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    padding: 10px;
+}
+
+.rules-list p {
+    margin-bottom: 5px;
+}
+
+.rules-list ul {
+    list-style: none;
+    margin: 5px 0 15px 0;
+}
+
+.rules-list li {
+    margin-left: 10px;
+}
+
+.correct {
+    color: var(--green-correct);
+    font-weight: bold;
+}
+
+.partial {
+    color: var(--yellow-partial);
+    font-weight: bold;
+}
+
+.incorrect {
+    color: var(--red-incorrect);
+    font-weight: bold;
+}
+
+.start-button {
+    cursor: pointer;
+    width: 130px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.1s ease-in-out;
+}
+
+.start-button:active {
+    transform: translateY(2px);
+}
+
+.hidden {
+    display: none;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* mantém o conteúdo centralizado horizontalmente */
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#guesses-container {
+    width: 100%;
+    max-width: 1200px;
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 0;
+    margin: 0 auto; /* centraliza horizontalmente */
+    padding: 0 10px; /* dá espaço interno nas laterais */
+}
+
+
+.game-title {
+    display: block;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: -20px;
+}
+
+.logo {
+    display: none;
+}
+
+.title-text {
+    font-family: 'Pokemon Solid', sans-serif;
+    font-size: 80px;
+    color: var(--pokemon-yellow);
+    text-shadow: 
+        -2px -2px 0 #3b4cca,
+        2px -2px 0 #3b4cca,
+        -2px 2px 0 #3b4cca,
+        2px 2px 0 #3b4cca;
+}
+
+.guess-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.prompt-box {
+    background-color: var(--prompt-box-bg);
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 10px 30px;
+    width: 350px;
+    height: 100px;
+    margin-top: -30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.prompt-box p {
+    font-family: 'Press Start 2P', cursive;
+    color: #000;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.input-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokemon-input {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    border: none;
+    background: transparent;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #000;
+    text-align: center;
+    outline: none;
+}
+
+
+.input-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+.pokemon-input::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+}
+
+.input-arrow {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+#guesses-container {
+    margin-top: 10px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 10px;
+    font-family: 'ARCADE N', monospace;
+    font-size: 14px;
+    color: #000;
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+}
+
+.guess-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 5px;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 10px;
+    position: sticky;
+    top: 0;
+    background-color: var(--prompt-box-bg);
+    border-bottom: 3px solid #000;
+    z-index: 5;
+    padding: 5px 0;
+}
+
+.guess-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 5px;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.guess-cell {
+    background-color: var(--prompt-box-bg);
+    border: 3px solid #000;
+    border-radius: 10px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    font-weight: bold;
+    position: relative;
+}
+
+.guess-cell img {
+    height: 60px;
+    width: auto;
+}
+
+.guess-cell .arrow {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    font-size: 1.2rem;
+}
+
+.guess-cell.correct {
+    background-color: var(--green-correct);
+    color: white;
+}
+
+.guess-cell.partial {
+    background-color: var(--yellow-partial);
+    color: white;
+}
+
+.guess-cell.incorrect {
+    background-color: var(--red-incorrect);
+    color: white;
+}
+
+#suggestions-box {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    background-color: #fff;
+    border: 3px solid #000;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 5px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    border: 3px solid #000;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:hover {
+    background-color: #e1e1e1;
+}
+
+.suggestion-sprite {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    image-rendering: pixelated;
+    border: 3px solid #000;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.suggestion-name {
+    font-family: 'ARCADE N', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+}

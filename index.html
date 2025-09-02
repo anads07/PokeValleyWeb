@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéValley</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-container">
+        <img src="src/fundo.png" alt="Cenário de grama e mar pixelado" class="background-image" id="background-image">
+    </div>
+
+    <div id="rules-modal" class="modal-overlay active">
+        <div class="modal-content">
+            <h1 class="modal-title">POKEVALLEY</h1>
+            <p class="modal-subtitle">Bem-vindo ao nosso jogo! Tente descobrir o Pokemon do dia.</p>
+            <div class="rules-list">
+                <p>1. Chute um Pokémon para começar.</p>
+                <p>2. Após seu chute, as características do Pokemon aparecerão:</p>
+                <ul>
+                    <li><span class="correct">Verde:</span> A característica está correta.</li>
+                    <li><span class="partial">Amarelo:</span> A característica está parcialmente correta.</li>
+                    <li><span class="incorrect">Vermelho:</span> A característica está incorreta.</li>
+                </ul>
+                <p>3. Nas dicas de Altura e Peso, uma seta (↑ ou ↓) indica se o Pokémon correto é mais alto/pesado ou mais baixo/leve que seu palpite.</p>
+            </div>
+            <img src="src/botao.png" alt="Botão Start" class="start-button" id="start-button">
+        </div>
+    </div>
+
+    <div class="game-container hidden" id="game-container">
+        <h1 class="game-title">
+            <span class="title-text">POKEVALLEY</span>
+        </h1>
+        <div class="guess-prompt">
+            <div class="prompt-box">
+                <p>Adivinhe qual<br>o pokemon!</p>
+            </div>
+            <div class="input-container">
+                <img src="src/escrever.png" alt="Campo de texto" class="input-image">
+                <input type="text" placeholder="Escreva um pokémon" id="pokemon-input" class="pokemon-input">
+                <img src="src/seta.png" alt="Seta para enviar" class="input-arrow" id="submit-guess">
+                <div id="suggestions-box"></div>
+            </div>
+        </div>
+
+        <div id="guesses-container">
+            <div class="guess-header">
+                <div>Pokemon</div>
+                <div>Tipo 1</div>
+                <div>Tipo 2</div>
+                <div>Habitat</div>
+                <div>Cor</div>
+                <div>Evolucao</div>
+                <div>Altura</div>
+                <div>Peso</div>
+                <div>Geracao</div>
+                <div>Raridade</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
